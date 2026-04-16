@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Fonte -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>AgendaDoce</title>
+  </head>
+
+  <body>
+    <div class="container">
+      
+      <!-- LOGO -->
+      <h1 class="logo">AgendaDoce</h1>
+
+      <!-- FORMULÁRIO -->
+      <form class="form">
+        <header>
+          <h1>Novo Pedido de Produção</h1>
+          <p>
+            Selecione data, horário e informe os dados para criar um pedido de produção
+          </p>
+        </header>
+
+        <!-- DATA -->
+        <label for="date" class="label">Data de Produção</label>
+        <div class="input">
+          <input type="date" id="date" name="date" required />
+        </div>
+
+        <!-- HORÁRIOS (JS vai renderizar aqui) -->
+        <span class="label">Horários disponíveis</span>
+        <ul id="hours" class="hours"></ul>
+
+        <!-- CLIENTE -->
+        <label for="client" class="label">Cliente</label>
+        <div class="input">
+          <input
+            type="text"
+            id="client"
+            name="client"
+            placeholder="Nome do cliente"
+            required
+          />
+        </div>
+
+        <!-- PRODUTO -->
+        <label for="product" class="label">Produto</label>
+        <div class="input">
+          <input
+            type="text"
+            id="product"
+            name="product"
+            placeholder="Ex: Bolo de cenoura"
+            required
+          />
+        </div>
+
+        <!-- QUANTIDADE -->
+        <label for="quantity" class="label">Quantidade</label>
+        <div class="input">
+          <input
+            type="number"
+            id="quantity"
+            name="quantity"
+            placeholder="Ex: 2"
+            required
+          />
+        </div>
+
+        <!-- OBSERVAÇÕES -->
+        <label for="notes" class="label">Observações</label>
+        <div class="input">
+          <textarea
+            id="notes"
+            name="notes"
+            placeholder="Detalhes do pedido"
+          ></textarea>
+        </div>
+
+        <!-- BOTÃO -->
+        <button type="submit" class="button">
+          Criar Pedido
+        </button>
+      </form>
+
+      <!-- AGENDA -->
+      <aside class="schedule">
+        <header>
+          <h1>Produção do Dia</h1>
+          <p>Visualize os pedidos de acordo com a data selecionada</p>
+        </header>
+
+        <!-- MANHÃ -->
+        <section class="schedule-period">
+          <header>
+            <strong>Produção da Manhã</strong>
+            <span>06h - 12h</span>
+          </header>
+          <ul id="period-morning" class="period"></ul>
+        </section>
+
+        <!-- TARDE -->
+        <section class="schedule-period">
+          <header>
+            <strong>Produção da Tarde</strong>
+            <span>12h - 18h</span>
+          </header>
+          <ul id="period-afternoon" class="period"></ul>
+        </section>
+
+        <!-- NOITE -->
+        <section class="schedule-period">
+          <header>
+            <strong>Produção da Noite</strong>
+            <span>18h - 22h</span>
+          </header>
+          <ul id="period-night" class="period"></ul>
+        </section>
+
+      </aside>
+    </div>
+  </body>
+</html>
